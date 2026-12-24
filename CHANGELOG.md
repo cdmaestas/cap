@@ -13,6 +13,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - The release workflow no longer deletes old releases or their tags. It kept the newest 3, which removed v5.0.0 and its tag once v5.0.3 shipped
 - Removed debug diagnostics (`ar t`, `debsigs --list`) added while chasing the `5.0.3` DEB-signing bugs, now that the root causes are fixed and confirmed
 
+### Fixed
+- A snapshot build could label a modified tree as clean, because of `git status | grep -q` under `pipefail`
+
 ---
 
 ## [5.0.3] — 2026-08-17

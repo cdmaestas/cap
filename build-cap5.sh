@@ -31,7 +31,9 @@ VERSION=$(grep "^Version:" "${CAP5DEVHOME}/cap.spec" | awk '{print $2}')
 git_version() {
     GITVERSION=$(git describe --always) || { echo "git describe failed" >&2; exit 1; }
     [[ -n "${GITVERSION}" ]] || { echo "git describe returned empty string" >&2; exit 1; }
-    if git status | grep -qE 'modified:|added:|deleted:'; then
+    local status_output
+    status_output=$(git status) || { echo "git status failed" >&2; exit 1; }
+    if grep -qE 'modified:|added:|deleted:' <<<"${status_output}"; then
         GITMODIFIED="_M"
     else
         GITMODIFIED=""
@@ -131,7 +133,7 @@ elif [[ "${PKG}" == "deb" ]]; then
     cd "${CAP5DEVHOME}"
     "${CAP5DEVHOME}/install.sh" "${DEB_STAGING}"
     cd "${SOURCE_BASE_DIR}/cap-${VERSION}"
-    cp -r debian/DEBIAN "${DEB_STAGING}"
+    cp -R debian/DEBIAN "${DEB_STAGING}"
     sed "${REL_SEDCMD}" "${CAP5DEVHOME}/debian/DEBIAN/control" > "${DEB_STAGING}/DEBIAN/control"
     if [[ -z "${RELEASE:-}" ]]; then
         DIST_DEB="cap-${VERSION}-1.deb"
