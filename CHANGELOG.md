@@ -16,6 +16,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ### Fixed
 - A snapshot build could label a modified tree as clean, because of `git status | grep -q` under `pipefail`
 
+### Security
+- Files in the DEB belonged to whoever built it, because `dpkg-deb` ran without `--root-owner-group`. On a machine with a user of that name or uid, that user could edit `deploy` and `cfunc`, which root runs. **DEBs built before this fix, including releases, should be treated as affected:** install the fixed package, or run `chown -R root:root /opt/cap5`
+
 ---
 
 ## [5.0.3] — 2026-08-17

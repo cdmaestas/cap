@@ -145,7 +145,9 @@ elif [[ "${PKG}" == "deb" ]]; then
     # defaults to — it silently signs an incomplete concatenation, which
     # then fails debsig-verify with a genuine signature mismatch. gzip is
     # the newest compression debsigs' regex actually matches.
-    dpkg-deb --build -Zgzip "${DEB_STAGING}" "${CAP5DEVHOME}/${DIST_DEB}"
+    # --root-owner-group: without it the installed scripts belong to whoever
+    # built the package, and a user with that name or uid can edit code root runs.
+    dpkg-deb --build --root-owner-group -Zgzip "${DEB_STAGING}" "${CAP5DEVHOME}/${DIST_DEB}"
     echo "${PKGTYPE} cap5 ${PKG} located in ${CAP5DEVHOME}/${DIST_DEB}"
 elif [[ "${PKG}" == "tgz" ]]; then
     maketgz
