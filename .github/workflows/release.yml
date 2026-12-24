@@ -163,15 +163,3 @@ jobs:
             packaging/RPM-GPG-KEY-cap5
           draft: false
           prerelease: ${{ contains(github.ref_name, '-') }}
-
-      - name: Delete old releases (keep newest 3)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 \
-            --json tagName,createdAt \
-            --jq 'sort_by(.createdAt) | reverse | .[3:] | .[].tagName' \
-          | while read -r tag; do
-              echo "Deleting release $tag"
-              gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag
-            done
