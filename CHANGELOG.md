@@ -11,6 +11,13 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [5.0.5] — 2026-12-24
+
+### Security
+- Upgrading from a DEB older than 5.0.4 now makes root own everything under `/opt/cap5`. dpkg gives upgraded files their new owner but not directories that already exist, so after upgrading to 5.0.4 the old owner could still replace `cfunc` or `deploy`, which root runs. The install also lists files there that are not from the package and did not belong to root. **If you cannot upgrade, run `chown -R root:root /opt/cap5`**
+
+---
+
 ## [5.0.4] — 2026-12-24
 
 ### Changed
@@ -23,7 +30,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - A snapshot build could label a modified tree as clean, because of `git status | grep -q` under `pipefail`
 
 ### Security
-- Files in the DEB belonged to whoever built it, because `dpkg-deb` ran without `--root-owner-group`. On a machine with a user of that name or uid, that user could edit `deploy` and `cfunc`, which root runs. **DEBs built before this fix, including releases, should be treated as affected:** install the fixed package, or run `chown -R root:root /opt/cap5`
+- Files in the DEB belonged to whoever built it, because `dpkg-deb` ran without `--root-owner-group`. On a machine with a user of that name or uid, that user could edit `deploy` and `cfunc`, which root runs. **DEBs built before this fix, including releases, should be treated as affected:** run `chown -R root:root /opt/cap5`, or upgrade to 5.0.5. (This entry first said that upgrading to 5.0.4 was enough. It is not; see 5.0.5)
 
 ---
 
@@ -100,7 +107,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 Pre-modernization CAP4 history is preserved at git tag `cap4` and is not
 individually itemized here.
 
-[Unreleased]: https://github.com/cdmaestas/cap/compare/v5.0.4...HEAD
+[Unreleased]: https://github.com/cdmaestas/cap/compare/v5.0.5...HEAD
+[5.0.5]: https://github.com/cdmaestas/cap/compare/v5.0.4...v5.0.5
 [5.0.4]: https://github.com/cdmaestas/cap/compare/v5.0.3...v5.0.4
 [5.0.3]: https://github.com/cdmaestas/cap/compare/v5.0.2...v5.0.3
 [5.0.2]: https://github.com/cdmaestas/cap/compare/v5.0.1...v5.0.2
