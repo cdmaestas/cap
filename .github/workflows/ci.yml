@@ -17,7 +17,7 @@ jobs:
       - name: Run shellcheck
         run: |
           find . -not -path './.git/*' -not -path './src/*' \
-            \( -name '*.sh' -o -name 'cfunc' -o -name 'deploy' \) \
+            \( -name '*.sh' -o -name 'cfunc' -o -name 'deploy' -o -name 'postinst' \) \
             -print0 | xargs -0 shellcheck
 
   macos-compat:
@@ -30,7 +30,7 @@ jobs:
       - name: Run shellcheck
         run: |
           find . -not -path './.git/*' -not -path './src/*' \
-            \( -name '*.sh' -o -name 'cfunc' -o -name 'deploy' \) \
+            \( -name '*.sh' -o -name 'cfunc' -o -name 'deploy' -o -name 'postinst' \) \
             -print0 | xargs -0 shellcheck
 
   bats:

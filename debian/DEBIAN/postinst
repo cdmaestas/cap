@@ -1,0 +1,24 @@
+#!/bin/bash
+# DEBs before 5.0.4 installed everything as the user who built them. dpkg gives
+# upgraded files their new owner but leaves existing directories alone, so that
+# user could still replace the scripts root runs. Hand the tree to root once.
+set -e
+
+tree="${DPKG_ROOT:-}/opt/cap5"
+
+if [[ "$1" == configure ]] && { [[ -z "${2:-}" ]] || dpkg --compare-versions "$2" lt 5.0.5; }; then
+    # The package's own files are already root's here. Anything else that is not
+    # was put there by someone else, and could be read or run by deploy.
+    extra=$(find "${tree}" ! -type d ! -user root) || extra=""
+    if [[ -n "${extra}" ]]; then
+        echo "cap: these files under /opt/cap5 are not from this package; check them:" >&2
+        echo "${extra}" >&2
+    fi
+    if ! chown -hR root:root "${tree}"; then
+        echo "cap: WARNING: could not make root the owner of ${tree}." >&2
+        echo "cap: another user may be able to edit scripts that root runs. Run:" >&2
+        echo "cap:     chown -hR root:root /opt/cap5" >&2
+    fi
+fi
+
+exit 0

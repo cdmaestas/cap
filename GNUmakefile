@@ -5,7 +5,7 @@ SHELL := bash
 SHELL_SCRIPTS := $(shell find . \
     -not -path './.git/*' \
     -not -path './src/*' \
-    \( -name '*.sh' -o -name 'cfunc' -o -name 'deploy' \) \
+    \( -name '*.sh' -o -name 'cfunc' -o -name 'deploy' -o -name 'postinst' \) \
     | sort)
 
 .PHONY: help lint test install-hooks install dist tgz rpm srpm deb gittgz gitrpm gitsrpm gitdeb
