@@ -11,7 +11,9 @@ permissions:
 jobs:
   build-packages:
     name: Build and sign packages
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is 26.04, whose rpm 6 no longer supports the signing
+    # macro below and signs in a format that rpm 4 (EL8, EL9) reads as unsigned.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -135,8 +137,10 @@ jobs:
       - name: Verify RPM signature
         run: |
           rpm --import packaging/RPM-GPG-KEY-cap5
+          # Plain --checksig also accepts a package with no signature at all.
           for rpm in dist/*.rpm; do
-            rpm --checksig "$rpm" && echo "OK: $rpm"
+            rpmkeys --define '_pkgverify_level signature' --checksig "$rpm"
+            echo "OK: $rpm"
           done
 
       - name: Verify DEB signature
