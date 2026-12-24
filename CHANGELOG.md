@@ -9,12 +9,21 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+---
+
+## [5.0.4] — 2026-12-24
+
 ### Changed
 - The release workflow no longer deletes old releases or their tags. It kept the newest 3, which removed v5.0.0 and its tag once v5.0.3 shipped
 - Removed debug diagnostics (`ar t`, `debsigs --list`) added while chasing the `5.0.3` DEB-signing bugs, now that the root causes are fixed and confirmed
 
 ### Fixed
+- The release workflow is pinned to Ubuntu 24.04. `ubuntu-latest` is now 26.04, whose rpm 6 does not support the signing macro the workflow uses
+- The release workflow's RPM check now requires a signature; it also passed for an unsigned package
 - A snapshot build could label a modified tree as clean, because of `git status | grep -q` under `pipefail`
+
+### Security
+- Files in the DEB belonged to whoever built it, because `dpkg-deb` ran without `--root-owner-group`. On a machine with a user of that name or uid, that user could edit `deploy` and `cfunc`, which root runs. **DEBs built before this fix, including releases, should be treated as affected:** install the fixed package, or run `chown -R root:root /opt/cap5`
 
 ---
 
@@ -91,7 +100,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 Pre-modernization CAP4 history is preserved at git tag `cap4` and is not
 individually itemized here.
 
-[Unreleased]: https://github.com/cdmaestas/cap/compare/v5.0.3...HEAD
+[Unreleased]: https://github.com/cdmaestas/cap/compare/v5.0.4...HEAD
+[5.0.4]: https://github.com/cdmaestas/cap/compare/v5.0.3...v5.0.4
 [5.0.3]: https://github.com/cdmaestas/cap/compare/v5.0.2...v5.0.3
 [5.0.2]: https://github.com/cdmaestas/cap/compare/v5.0.1...v5.0.2
 
